@@ -9,19 +9,30 @@ const app = new App({
 });
 
 (async () => {
-app.event(`member_joined_channel` , async ({event, say}) => {
-    console.log("MEMBER JOINED EVENT RECEIVED!");
-    console.log("User:", event.user);
-    console.log("Channel:", event.channel);
-    console.log("Expected:", process.env.CHANNEL_ID);
-    if (event.channel === process.env.CHANNEL_ID){
-        await say(`<@${event.user}> Welcome in my wigless or wigful friend!`)
+app.event(`member_joined_channel`, async ({ event, say }) => {
+    if (event.channel === process.env.CHANNEL_ID) {
+    await say(`<@${event.user}> Welcome in my wigless or wigful friend`)
     }
 
 
-});
+})
 
 await app.start(process.env.PORT || 3000);
 
 app.logger.info(`Your Slack Bot is Running!`);
 })();
+
+// This will match any message that contains 👋
+app.message('bald', async ({ message, say }) => {
+ 
+    await say(`I'm not balding! Look at my lucious (totally real) hair!`);
+  
+    });
+
+    // The echo command simply echoes on command
+app.command('/toupeed', async ({ command, ack, say }) => {
+  // Acknowledge command request
+  await ack();
+
+  await say(`*He takes his toupee off and throws it at you with the speed of a professional baseball pitcher*`);
+});
